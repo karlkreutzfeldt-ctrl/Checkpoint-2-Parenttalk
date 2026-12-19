@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pt-bg: #faf6f0;
+  --pt-surface: #fffdf9;
+  --pt-surface-muted: #f3ece1;
+  --pt-border: #e5dac8;
+  --pt-ink: #2c332e;
+  --pt-ink-muted: #5c665e;
+  --pt-sage: #4e7a65;
+  --pt-sage-hover: #3f6653;
+  --pt-sage-soft: #e6f0ea;
+  --pt-amber: #d98a3c;
+  --pt-amber-soft: #fdf1e2;
+  --pt-danger: #c84b3e;
+  --pt-danger-hover: #ad3b2f;
+
+  /* LiveKit theme token overrides to blend with ParentTalk's warm palette */
+  --lk-bg: #232a25;
+  --lk-bg2: #2f3832;
+  --lk-fg: #fffdf9;
+  --lk-border-color: rgba(255, 253, 249, 0.14);
+  --lk-accent-bg: #4e7a65;
+  --lk-danger: #c84b3e;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: var(--pt-bg);
+    color: var(--pt-ink);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  .h-dvh-safe {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .min-h-dvh-safe {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+
+  .pt-safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  }
+
+  .pt-safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .pt-safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
